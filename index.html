@@ -230,7 +230,7 @@ async function testEicar(){
   if (!controlOk) { rowsInto("t5tab", rows); return { conclusive:false, usable:false }; }
   let outcome;
   try {
-    const r = await withTimeout(fetch(SITE + "/eicar.txt" + nc, {cache:"no-store"}), 12000);
+    const r = await withTimeout(fetch(SITE + "/https-inspection-tester/eicar.txt" + nc, {cache:"no-store"}), 12000);
     const buf = await r.arrayBuffer(); const hash = await sha256hex(buf);
     if (!r.ok) outcome = { blocked:true, res:"HTTP " + r.status, note:"Replaced by an HTTP " + r.status + " response (" + buf.byteLength + " bytes) — typically a block page from a security gateway." };
     else if (hash !== EICAR_SHA256) outcome = { blocked:true, res:"altered", note:"The server sends the 68-byte EICAR file; " + buf.byteLength + " bytes with a different content arrived, so something replaced it in transit." };
@@ -238,7 +238,7 @@ async function testEicar(){
   } catch(e) {
     outcome = { blocked:true, res:"blocked", note:"The download was cut off (" + esc(e.message) + ") while the control file loaded — typical of a gateway that drops the connection when it detects malware." };
   }
-  rows.push({ s: outcome.blocked?"bad":"ok", label:"EICAR test file <code>/eicar.txt</code>", note: outcome.note, res: outcome.res });
+  rows.push({ s: outcome.blocked?"bad":"ok", label:"EICAR test file <code>/https-inspection-tester/eicar.txt</code>", note: outcome.note, res: outcome.res });
   rowsInto("t5tab", rows);
   return { conclusive: outcome.blocked, usable:true, how: outcome.res };
 }
