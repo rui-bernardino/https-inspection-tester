@@ -224,7 +224,7 @@ async function testEicar(){
   const rows = []; const nc = "?nc=" + Date.now() + Math.random().toString(36).slice(2);
   // control: a harmless file from the same site, same connection path
   let controlOk = false;
-  try { const r = await withTimeout(fetch(SITE + "/https-inspection-check.html" + nc, {cache:"no-store"}), 10000); controlOk = r.ok; } catch(e) {}
+  try { const r = await withTimeout(fetch(SITE + "/https-inspection-tester/index.html" + nc, {cache:"no-store"}), 10000); controlOk = r.ok; } catch(e) {}
   rows.push({ s: controlOk?"ok":"warn", label:"Control: harmless file from " + esc(new URL(SITE).host), res: controlOk?"loaded":"failed",
               note: controlOk ? "" : "The site itself is unreachable, so this test is not meaningful." });
   if (!controlOk) { rowsInto("t5tab", rows); return { conclusive:false, usable:false }; }
