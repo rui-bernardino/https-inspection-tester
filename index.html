@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- saved from url=(0055)https://zedathome.no-ip.org/https-inspection-check.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HTTPS Inspection Check</title>
 <style>
@@ -43,109 +43,40 @@
 </head>
 <body>
 <main>
-  <h1>🔍 HTTPS Inspection Check</h1>
+  <h1>&#128269; HTTPS Inspection Check</h1>
   <p class="sub">Is something on this network decrypting your HTTPS traffic?</p>
 
-  <div id="verdict" class="card verdict ok"><div class="icon" id="vicon">✔</div>
-    <div><h2 id="vhead">No HTTPS inspection detected</h2><p id="vtext">Invalid certificates were refused, the EICAR test file arrived intact, and the TLS handshake and headers look like your own browser's. Inspection limited to some sites can't be ruled out.</p></div></div>
+  <div id="verdict" class="card verdict info"><div class="icon" id="vicon">&#8987;</div>
+    <div><h2 id="vhead">Running tests…</h2><p id="vtext">This takes about 10 seconds.</p></div></div>
 
   <div class="card" id="t1">
-    <h3>1 · Invalid-certificate canaries</h3>
+    <h3>1 &middot; Invalid-certificate canaries</h3>
     <p class="why">Your browser must refuse these sites. If one loads, a middlebox re-signed it with a certificate your device trusts. A hit here is conclusive.</p>
-    <table id="t1tab"><tbody><tr class="warn"><td class="st">⚠</td><td>Control: badssl.com (valid certificate)<div class="note">Unreachable, so the canary results below are not meaningful (site blocked or offline).</div></td><td class="res">blocked</td></tr><tr class="info"><td class="st">–</td><td>Self-signed certificate <code>self-signed.badssl.com</code></td><td class="res">refused</td></tr><tr class="info"><td class="st">–</td><td>Certificate from an untrusted root CA <code>untrusted-root.badssl.com</code></td><td class="res">refused</td></tr><tr class="info"><td class="st">–</td><td>Expired certificate <code>expired.badssl.com</code></td><td class="res">refused</td></tr><tr class="info"><td class="st">–</td><td>Certificate for a different name <code>wrong.host.badssl.com</code></td><td class="res">refused</td></tr></tbody></table>
+    <table id="t1tab"></table>
   </div>
 
   <div class="card" id="t2">
-    <h3>2 · TLS handshake as the server sees it</h3>
+    <h3>2 &middot; TLS handshake as the server sees it</h3>
     <p class="why">An intercepting proxy opens its own TLS connection, which rarely looks like your browser's: no GREASE values, no post-quantum key exchange, or older TLS.</p>
-    <table id="t2tab"><tbody><tr class="info"><td class="st">–</td><td>Browser detected</td><td class="res">Chrome 158</td></tr><tr class="ok"><td class="st">✔</td><td>GREASE values in the ClientHello</td><td class="res">present</td></tr><tr class="ok"><td class="st">✔</td><td>Post-quantum key exchange offered</td><td class="res">yes</td></tr><tr class="ok"><td class="st">✔</td><td>Negotiated TLS version</td><td class="res">TLS 1.3</td></tr><tr class="info"><td class="st">–</td><td>Cipher suites offered</td><td class="res">16</td></tr></tbody></table>
-    <details><summary>Raw handshake data</summary><pre id="t2raw">{
-  "given_cipher_suites": [
-    "TLS_GREASE_IS_THE_WORD_AA",
-    "TLS_AES_128_GCM_SHA256",
-    "TLS_AES_256_GCM_SHA384",
-    "TLS_CHACHA20_POLY1305_SHA256",
-    "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
-    "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
-    "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
-    "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
-    "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
-    "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
-    "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
-    "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
-    "TLS_RSA_WITH_AES_128_GCM_SHA256",
-    "TLS_RSA_WITH_AES_256_GCM_SHA384",
-    "TLS_RSA_WITH_AES_128_CBC_SHA",
-    "TLS_RSA_WITH_AES_256_CBC_SHA"
-  ],
-  "given_named_groups": [
-    "GREASE_7A",
-    "X25519MLKEM768",
-    "x25519",
-    "secp256r1",
-    "secp384r1"
-  ],
-  "given_signature_algorithms": [
-    "GREASE_3A",
-    "mldsa44",
-    "mldsa65",
-    "mldsa87",
-    "ecdsa_secp256r1_sha256",
-    "rsa_pss_rsae_sha256",
-    "rsa_pkcs1_sha256",
-    "ecdsa_secp384r1_sha384",
-    "rsa_pss_rsae_sha384",
-    "rsa_pkcs1_sha384",
-    "rsa_pss_rsae_sha512",
-    "rsa_pkcs1_sha512"
-  ],
-  "post_quantum_key_agreement": true,
-  "ephemeral_keys_supported": true,
-  "session_ticket_supported": true,
-  "tls_compression_supported": false,
-  "unknown_cipher_suite_supported": false,
-  "beast_vuln": false,
-  "able_to_detect_n_minus_one_splitting": false,
-  "insecure_cipher_suites": {},
-  "tls_version": "TLS 1.3",
-  "rating": "Probably Okay"
-}</pre></details>
+    <table id="t2tab"></table>
+    <details><summary>Raw handshake data</summary><pre id="t2raw"></pre></details>
   </div>
 
   <div class="card" id="t3">
-    <h3>3 · HTTP headers as the server sees them</h3>
+    <h3>3 &middot; HTTP headers as the server sees them</h3>
     <p class="why">Proxies often change the User-Agent or add headers such as Via or X-Forwarded-For.</p>
-    <table id="t3tab"><tbody><tr class="ok"><td class="st">✔</td><td>User-Agent arrived unchanged</td><td class="res">yes</td></tr><tr class="ok"><td class="st">✔</td><td>Test header arrived unchanged</td><td class="res">yes</td></tr><tr class="ok"><td class="st">✔</td><td>Proxy headers added</td><td class="res">none</td></tr></tbody></table>
-    <details><summary>Raw headers received</summary><pre id="t3raw">{
-  "Accept": "*/*",
-  "Accept-Encoding": "gzip, deflate, br, zstd",
-  "Accept-Language": "en-US,en;q=0.9,pt-PT;q=0.8,pt;q=0.7,es;q=0.6",
-  "Cache-Control": "no-cache",
-  "Dnt": "1",
-  "Host": "httpbin.org",
-  "Origin": "https://zedathome.no-ip.org",
-  "Pragma": "no-cache",
-  "Priority": "u=1, i",
-  "Referer": "https://zedathome.no-ip.org/",
-  "Sec-Ch-Ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
-  "Sec-Ch-Ua-Mobile": "?0",
-  "Sec-Ch-Ua-Platform": "\"Windows\"",
-  "Sec-Fetch-Dest": "empty",
-  "Sec-Fetch-Mode": "cors",
-  "Sec-Fetch-Site": "cross-site",
-  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
-  "X-Inspect-Nonce": "pjw82oupju8"
-}</pre></details>
+    <table id="t3tab"></table>
+    <details><summary>Raw headers received</summary><pre id="t3raw"></pre></details>
   </div>
 
   <div class="card" id="t5">
-    <h3>4 · Antivirus test file over HTTPS</h3>
+    <h3>4 &middot; Antivirus test file over HTTPS</h3>
     <p class="why">Downloads the harmless <a href="https://www.eicar.org/download-anti-malware-testfile/" target="_blank" rel="noopener">EICAR test file</a> from this site over HTTPS. Only a device that decrypts the traffic can see it, so if it arrives blocked or altered, your HTTPS is being inspected. This also catches devices that refuse bad certificates instead of re-signing them.</p>
-    <table id="t5tab"><tbody><tr class="ok"><td class="st">✔</td><td>Control: harmless file from zedathome.no-ip.org</td><td class="res">loaded</td></tr><tr class="ok"><td class="st">✔</td><td>EICAR test file <code>/eicar.txt</code><div class="note">Delivered intact (SHA-256 matches). Nothing scanned the decrypted content, or the scanner allows EICAR.</div></td><td class="res">unchanged</td></tr></tbody></table>
+    <table id="t5tab"></table>
   </div>
 
   <div class="card" id="t4">
-    <h3>5 · Compare a certificate with the public log (manual, optional)</h3>
+    <h3>5 &middot; Compare a certificate with the public log (manual, optional)</h3>
     <p class="why">Open a site, click the padlock, view the certificate and copy its SHA-256 fingerprint. Every publicly trusted certificate is in the Certificate Transparency logs; a fingerprint that isn't there means the certificate was minted by an interceptor.</p>
     <div class="row"><input id="dom" value="zedathome.no-ip.org" aria-label="Domain" spellcheck="false"></div>
     <input id="fp" placeholder="SHA-256 fingerprint, e.g. 59:60:76:95:4E:EF:05:1B:…" spellcheck="false" aria-label="SHA-256 fingerprint">
@@ -153,9 +84,9 @@
   </div>
 
   <p class="center"><button id="again">Run tests again</button></p>
-  <p class="foot">All tests run in your browser. A local antivirus with web/HTTPS scanning can also block the EICAR file — that is inspection too, just on your device. Test sites: <a href="https://badssl.com/" target="_blank" rel="noopener">badssl.com</a>,
-    <a href="https://www.howsmyssl.com/" target="_blank" rel="noopener">howsmyssl.com</a>,
-    <a href="https://httpbin.org/" target="_blank" rel="noopener">httpbin.org</a>,
+  <p class="foot">All tests run in your browser. A local antivirus with web/HTTPS scanning can also block the EICAR file — that is inspection too, just on your device. Test sites: <a href="https://badssl.com" target="_blank" rel="noopener">badssl.com</a>,
+    <a href="https://www.howsmyssl.com" target="_blank" rel="noopener">howsmyssl.com</a>,
+    <a href="https://httpbin.org" target="_blank" rel="noopener">httpbin.org</a>,
     <a href="https://sslmate.com/certspotter/" target="_blank" rel="noopener">Cert Spotter</a>.
     A clean result is not proof: inspection devices usually skip some categories (banking, health) and can be configured to block rather than re-sign bad certificates.</p>
 </main>
@@ -368,6 +299,5 @@ $("fpgo").addEventListener("click", compareFp);
 $("fp").addEventListener("keydown", e => { if (e.key === "Enter") compareFp(); });
 runAll();
 </script>
-
-
-</body></html>
+</body>
+</html>
