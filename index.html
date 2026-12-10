@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)https://zedathome.no-ip.org/https-inspection-check.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTTPS Inspection Check</title>
+<style>
+  :root{ --deep:#012a4a; --sea:#013a63; --wave:#01497c; --foam:#a9d6e5; --belly:#f4f1de; --accent:#ff9f1c;
+         --ok:#2a9d8f; --warn:#ffb703; --bad:#e63946; --muted:rgba(244,241,222,.6); }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--deep) 0%,var(--sea) 45%,var(--wave) 100%);
+       color:var(--belly);line-height:1.55;min-height:100vh}
+  main{max-width:820px;margin:0 auto;padding:48px 16px 60px}
+  h1{text-align:center;font-size:1.9rem}
+  .sub{text-align:center;color:var(--foam);margin:4px 0 26px}
+  .card{background:rgba(255,255,255,.06);border:1px solid rgba(169,214,229,.25);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+  .verdict{display:flex;gap:18px;align-items:center;border-left:6px solid var(--c)}
+  .verdict .icon{font-size:2.6rem;color:var(--c);line-height:1;min-width:2.6rem;text-align:center}
+  .verdict h2{font-size:1.4rem} .verdict p{color:var(--foam)}
+  .ok{--c:var(--ok)} .warn{--c:var(--warn)} .bad{--c:var(--bad)} .info{--c:var(--foam)}
+  h3{font-size:1.05rem;margin-bottom:4px}
+  .why{color:var(--muted);font-size:.86rem;margin-bottom:10px}
+  table{width:100%;border-collapse:collapse}
+  td{padding:7px 6px;border-bottom:1px solid rgba(169,214,229,.13);vertical-align:top;font-size:.92rem}
+  tr:last-child td{border-bottom:none}
+  td.st{width:1.6rem;text-align:center;font-weight:700;color:var(--c)}
+  td.res{color:var(--foam);text-align:right;white-space:nowrap}
+  .note{color:var(--muted);font-size:.8rem}
+  code{font-size:.8rem;word-break:break-all}
+  button{padding:10px 18px;border-radius:8px;border:0;background:var(--accent);color:var(--deep);font:inherit;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  input{width:100%;padding:9px 11px;border-radius:8px;border:1px solid rgba(169,214,229,.35);background:rgba(0,0,0,.2);color:var(--belly);font:inherit;margin:6px 0}
+  input::placeholder{color:rgba(244,241,222,.45)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row input{flex:1 1 240px;margin:0}
+  .center{text-align:center}
+  .foot{text-align:center;color:var(--muted);font-size:.82rem}
+  a{color:var(--foam)}
+  details summary{cursor:pointer;color:var(--foam);font-size:.88rem;margin-top:8px}
+  pre{white-space:pre-wrap;word-break:break-all;font-size:.75rem;color:var(--foam);margin-top:6px}
+  @media (max-width:560px){ td.res{white-space:normal} }
+</style>
+</head>
+<body>
+<main>
+  <h1>🔍 HTTPS Inspection Check</h1>
+  <p class="sub">Is something on this network decrypting your HTTPS traffic?</p>
+
+  <div id="verdict" class="card verdict ok"><div class="icon" id="vicon">✔</div>
+    <div><h2 id="vhead">No HTTPS inspection detected</h2><p id="vtext">Invalid certificates were refused, the EICAR test file arrived intact, and the TLS handshake and headers look like your own browser's. Inspection limited to some sites can't be ruled out.</p></div></div>
+
+  <div class="card" id="t1">
+    <h3>1 · Invalid-certificate canaries</h3>
+    <p class="why">Your browser must refuse these sites. If one loads, a middlebox re-signed it with a certificate your device trusts. A hit here is conclusive.</p>
+    <table id="t1tab"><tbody><tr class="warn"><td class="st">⚠</td><td>Control: badssl.com (valid certificate)<div class="note">Unreachable, so the canary results below are not meaningful (site blocked or offline).</div></td><td class="res">blocked</td></tr><tr class="info"><td class="st">–</td><td>Self-signed certificate <code>self-signed.badssl.com</code></td><td class="res">refused</td></tr><tr class="info"><td class="st">–</td><td>Certificate from an untrusted root CA <code>untrusted-root.badssl.com</code></td><td class="res">refused</td></tr><tr class="info"><td class="st">–</td><td>Expired certificate <code>expired.badssl.com</code></td><td class="res">refused</td></tr><tr class="info"><td class="st">–</td><td>Certificate for a different name <code>wrong.host.badssl.com</code></td><td class="res">refused</td></tr></tbody></table>
+  </div>
+
+  <div class="card" id="t2">
+    <h3>2 · TLS handshake as the server sees it</h3>
+    <p class="why">An intercepting proxy opens its own TLS connection, which rarely looks like your browser's: no GREASE values, no post-quantum key exchange, or older TLS.</p>
+    <table id="t2tab"><tbody><tr class="info"><td class="st">–</td><td>Browser detected</td><td class="res">Chrome 158</td></tr><tr class="ok"><td class="st">✔</td><td>GREASE values in the ClientHello</td><td class="res">present</td></tr><tr class="ok"><td class="st">✔</td><td>Post-quantum key exchange offered</td><td class="res">yes</td></tr><tr class="ok"><td class="st">✔</td><td>Negotiated TLS version</td><td class="res">TLS 1.3</td></tr><tr class="info"><td class="st">–</td><td>Cipher suites offered</td><td class="res">16</td></tr></tbody></table>
+    <details><summary>Raw handshake data</summary><pre id="t2raw">{
+  "given_cipher_suites": [
+    "TLS_GREASE_IS_THE_WORD_AA",
+    "TLS_AES_128_GCM_SHA256",
+    "TLS_AES_256_GCM_SHA384",
+    "TLS_CHACHA20_POLY1305_SHA256",
+    "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+    "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+    "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+    "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+    "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+    "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+    "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+    "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+    "TLS_RSA_WITH_AES_128_GCM_SHA256",
+    "TLS_RSA_WITH_AES_256_GCM_SHA384",
+    "TLS_RSA_WITH_AES_128_CBC_SHA",
+    "TLS_RSA_WITH_AES_256_CBC_SHA"
+  ],
+  "given_named_groups": [
+    "GREASE_7A",
+    "X25519MLKEM768",
+    "x25519",
+    "secp256r1",
+    "secp384r1"
+  ],
+  "given_signature_algorithms": [
+    "GREASE_3A",
+    "mldsa44",
+    "mldsa65",
+    "mldsa87",
+    "ecdsa_secp256r1_sha256",
+    "rsa_pss_rsae_sha256",
+    "rsa_pkcs1_sha256",
+    "ecdsa_secp384r1_sha384",
+    "rsa_pss_rsae_sha384",
+    "rsa_pkcs1_sha384",
+    "rsa_pss_rsae_sha512",
+    "rsa_pkcs1_sha512"
+  ],
+  "post_quantum_key_agreement": true,
+  "ephemeral_keys_supported": true,
+  "session_ticket_supported": true,
+  "tls_compression_supported": false,
+  "unknown_cipher_suite_supported": false,
+  "beast_vuln": false,
+  "able_to_detect_n_minus_one_splitting": false,
+  "insecure_cipher_suites": {},
+  "tls_version": "TLS 1.3",
+  "rating": "Probably Okay"
+}</pre></details>
+  </div>
+
+  <div class="card" id="t3">
+    <h3>3 · HTTP headers as the server sees them</h3>
+    <p class="why">Proxies often change the User-Agent or add headers such as Via or X-Forwarded-For.</p>
+    <table id="t3tab"><tbody><tr class="ok"><td class="st">✔</td><td>User-Agent arrived unchanged</td><td class="res">yes</td></tr><tr class="ok"><td class="st">✔</td><td>Test header arrived unchanged</td><td class="res">yes</td></tr><tr class="ok"><td class="st">✔</td><td>Proxy headers added</td><td class="res">none</td></tr></tbody></table>
+    <details><summary>Raw headers received</summary><pre id="t3raw">{
+  "Accept": "*/*",
+  "Accept-Encoding": "gzip, deflate, br, zstd",
+  "Accept-Language": "en-US,en;q=0.9,pt-PT;q=0.8,pt;q=0.7,es;q=0.6",
+  "Cache-Control": "no-cache",
+  "Dnt": "1",
+  "Host": "httpbin.org",
+  "Origin": "https://zedathome.no-ip.org",
+  "Pragma": "no-cache",
+  "Priority": "u=1, i",
+  "Referer": "https://zedathome.no-ip.org/",
+  "Sec-Ch-Ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+  "Sec-Ch-Ua-Mobile": "?0",
+  "Sec-Ch-Ua-Platform": "\"Windows\"",
+  "Sec-Fetch-Dest": "empty",
+  "Sec-Fetch-Mode": "cors",
+  "Sec-Fetch-Site": "cross-site",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "X-Inspect-Nonce": "pjw82oupju8"
+}</pre></details>
+  </div>
+
+  <div class="card" id="t5">
+    <h3>4 · Antivirus test file over HTTPS</h3>
+    <p class="why">Downloads the harmless <a href="https://www.eicar.org/download-anti-malware-testfile/" target="_blank" rel="noopener">EICAR test file</a> from this site over HTTPS. Only a device that decrypts the traffic can see it, so if it arrives blocked or altered, your HTTPS is being inspected. This also catches devices that refuse bad certificates instead of re-signing them.</p>
+    <table id="t5tab"><tbody><tr class="ok"><td class="st">✔</td><td>Control: harmless file from zedathome.no-ip.org</td><td class="res">loaded</td></tr><tr class="ok"><td class="st">✔</td><td>EICAR test file <code>/eicar.txt</code><div class="note">Delivered intact (SHA-256 matches). Nothing scanned the decrypted content, or the scanner allows EICAR.</div></td><td class="res">unchanged</td></tr></tbody></table>
+  </div>
+
+  <div class="card" id="t4">
+    <h3>5 · Compare a certificate with the public log (manual, optional)</h3>
+    <p class="why">Open a site, click the padlock, view the certificate and copy its SHA-256 fingerprint. Every publicly trusted certificate is in the Certificate Transparency logs; a fingerprint that isn't there means the certificate was minted by an interceptor.</p>
+    <div class="row"><input id="dom" value="zedathome.no-ip.org" aria-label="Domain" spellcheck="false"></div>
+    <input id="fp" placeholder="SHA-256 fingerprint, e.g. 59:60:76:95:4E:EF:05:1B:…" spellcheck="false" aria-label="SHA-256 fingerprint">
+    <div class="row"><button id="fpgo">Compare</button><span id="fpres" class="note"></span></div>
+  </div>
+
+  <p class="center"><button id="again">Run tests again</button></p>
+  <p class="foot">All tests run in your browser. A local antivirus with web/HTTPS scanning can also block the EICAR file — that is inspection too, just on your device. Test sites: <a href="https://badssl.com/" target="_blank" rel="noopener">badssl.com</a>,
+    <a href="https://www.howsmyssl.com/" target="_blank" rel="noopener">howsmyssl.com</a>,
+    <a href="https://httpbin.org/" target="_blank" rel="noopener">httpbin.org</a>,
+    <a href="https://sslmate.com/certspotter/" target="_blank" rel="noopener">Cert Spotter</a>.
+    A clean result is not proof: inspection devices usually skip some categories (banking, health) and can be configured to block rather than re-sign bad certificates.</p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON = { ok:"&#10004;", bad:"&#10008;", warn:"&#9888;", info:"&ndash;" };
+
+function rowsInto(tab, rows){
+  $(tab).innerHTML = rows.map(r => `<tr class="${r.s}"><td class="st">${ICON[r.s]}</td><td>${r.label}${r.note?`<div class="note">${r.note}</div>`:""}</td><td class="res">${r.res}</td></tr>`).join("");
+}
+
+function withTimeout(p, ms){ return Promise.race([p, new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")), ms))]); }
+
+// Reachability of a URL without reading it (no-cors): resolves only if the TLS handshake succeeded.
+async function reachable(url, ms=8000){
+  const t0 = performance.now();
+  try { await withTimeout(fetch(url + (url.includes("?")?"&":"?") + "nc=" + Math.random(), {mode:"no-cors", cache:"no-store", credentials:"omit"}), ms); return {ok:true, ms:Math.round(performance.now()-t0)}; }
+  catch(e){ return {ok:false, err:e.message}; }
+}
+
+function browserInfo(){
+  const ua = navigator.userAgent;
+  const m = (re) => { const x = ua.match(re); return x ? parseInt(x[1],10) : null; };
+  const firefox = m(/Firefox\/(\d+)/);
+  const edge = m(/Edg\/(\d+)/);
+  const chrome = !firefox ? m(/Chrom(?:e|ium)\/(\d+)/) : null;
+  const safari = !chrome && !firefox && /Safari\//.test(ua) ? m(/Version\/(\d+)/) : null;
+  return {
+    ua,
+    name: firefox ? "Firefox "+firefox : edge ? "Edge "+edge : chrome ? "Chrome "+chrome : safari ? "Safari "+safari : "unknown browser",
+    // Chromium-based browsers and Safari put GREASE values in the ClientHello; Firefox does not.
+    expectGrease: !!(chrome || safari),
+    // Post-quantum hybrid key exchange (X25519MLKEM768) on by default: Chrome/Edge 131+, Firefox 132+, Safari 26+.
+    expectPQ: (chrome && chrome >= 131) || (firefox && firefox >= 132) || (safari && safari >= 26) ? true : null,
+  };
+}
+
+// ---------- test 1 ----------
+async function testCanaries(){
+  const control = await reachable("https://badssl.com/");
+  const canaries = [
+    ["self-signed.badssl.com", "Self-signed certificate"],
+    ["untrusted-root.badssl.com", "Certificate from an untrusted root CA"],
+    ["expired.badssl.com", "Expired certificate"],
+    ["wrong.host.badssl.com", "Certificate for a different name"],
+  ];
+  const res = await Promise.all(canaries.map(([h]) => reachable("https://"+h+"/")));
+  const rows = [{ s: control.ok ? "ok":"warn", label:"Control: badssl.com (valid certificate)",
+                  note: control.ok ? "" : "Unreachable, so the canary results below are not meaningful (site blocked or offline).",
+                  res: control.ok ? "loaded" : "blocked" }];
+  let hits = 0;
+  canaries.forEach(([h, label], i) => {
+    const r = res[i];
+    if (r.ok) hits++;
+    rows.push({ s: r.ok ? "bad" : (control.ok ? "ok" : "info"), label: `${label} <code>${h}</code>`,
+                note: r.ok ? "Loaded — a middlebox accepted it and re-signed it for you." : "",
+                res: r.ok ? "LOADED" : "refused" });
+  });
+  rowsInto("t1tab", rows);
+  return { conclusive: hits > 0, hits, usable: control.ok };
+}
+
+// ---------- test 2 ----------
+async function testHandshake(bi){
+  let d;
+  try { const r = await withTimeout(fetch("https://www.howsmyssl.com/a/check", {cache:"no-store", credentials:"omit"}), 10000); d = await r.json(); }
+  catch(e){ rowsInto("t2tab", [{s:"warn", label:"howsmyssl.com unreachable", note:esc(e.message), res:"–"}]); return {signals:[], usable:false}; }
+  $("t2raw").textContent = JSON.stringify(d, null, 2);
+  // howsmyssl answers rate-limited / unsubscribed callers with an error object instead of data
+  if (!Array.isArray(d.given_cipher_suites) || !d.given_cipher_suites.length || /^err/i.test(d.tls_version || "")) {
+    rowsInto("t2tab", [{ s:"warn", label:"howsmyssl.com did not return handshake data",
+      note: esc(String(d.tls_version || "").replace(/^Err\s*\d*\s*/i, "")) || "Empty or unexpected answer.",
+      res:"skipped" }]);
+    return { signals:[], usable:false };
+  }
+  const suites = d.given_cipher_suites;
+  const grease = suites.some(s => /grease/i.test(s) || /0x([0-9a-f])a\1a\b/i.test(s));
+  const signals = []; const rows = [];
+  rows.push({ s:"info", label:"Browser detected", res: esc(bi.name) });
+  // GREASE
+  if (bi.expectGrease) {
+    rows.push({ s: grease?"ok":"bad", label:"GREASE values in the ClientHello", note: grease?"":"Your browser always sends them; the server received a handshake without any.", res: grease?"present":"missing" });
+    if (!grease) signals.push("the TLS handshake has no GREASE values, which " + bi.name + " always sends");
+  } else rows.push({ s:"info", label:"GREASE values in the ClientHello", note:"Not used by this browser, so not a signal.", res: grease?"present":"absent" });
+  // post-quantum
+  const pq = d.post_quantum_key_agreement;
+  if (bi.expectPQ) {
+    rows.push({ s: pq?"ok":"bad", label:"Post-quantum key exchange offered", note: pq?"":"Your browser offers it by default; the server didn't see it.", res: pq?"yes":"no" });
+    if (!pq) signals.push("no post-quantum key exchange, which " + bi.name + " offers by default");
+  } else rows.push({ s:"info", label:"Post-quantum key exchange offered", note:"Not expected for this browser version.", res: pq?"yes":"no" });
+  // TLS version
+  const v13 = d.tls_version === "TLS 1.3";
+  rows.push({ s: v13?"ok":"warn", label:"Negotiated TLS version", res: esc(d.tls_version) });
+  if (!v13) signals.push("the connection was " + d.tls_version + " instead of TLS 1.3");
+  rows.push({ s:"info", label:"Cipher suites offered", res: suites.length });
+  rowsInto("t2tab", rows);
+  return { signals, usable:true };
+}
+
+// ---------- test 3 ----------
+const EXPECTED = new Set(["accept","accept-encoding","accept-language","host","origin","referer","user-agent","x-amzn-trace-id",
+  "priority","dnt","cache-control","pragma","content-type","connection","te","upgrade-insecure-requests","x-inspect-nonce"]);
+const PROXYISH = /^(via|forwarded|x-forwarded-.*|x-real-ip|x-client-ip|client-ip|true-client-ip|x-proxy.*|proxy-.*|x-bluecoat.*|x-zscaler.*|x-netskope.*|x-iwsaas.*|x-fcc.*|x-mcafee.*|x-sophos.*|x-fortinet.*|x-cisco.*|x-ssl-.*|x-authenticated-.*)$/i;
+async function testHeaders(bi){
+  const nonce = Math.random().toString(36).slice(2);
+  let d;
+  try { const r = await withTimeout(fetch("https://httpbin.org/headers", {cache:"no-store", credentials:"omit", headers:{"X-Inspect-Nonce":nonce}}), 10000); d = await r.json(); }
+  catch(e){ rowsInto("t3tab", [{s:"warn", label:"httpbin.org unreachable", note:esc(e.message), res:"–"}]); return {signals:[], usable:false}; }
+  const h = {}; for (const [k,v] of Object.entries(d.headers||{})) h[k.toLowerCase()] = v;
+  $("t3raw").textContent = JSON.stringify(d.headers, null, 2);
+  const signals = []; const rows = [];
+  const uaSame = h["user-agent"] === navigator.userAgent;
+  rows.push({ s: uaSame?"ok":"bad", label:"User-Agent arrived unchanged", note: uaSame?"":"Sent: <code>"+esc(navigator.userAgent)+"</code><br>Received: <code>"+esc(h["user-agent"])+"</code>", res: uaSame?"yes":"changed" });
+  if (!uaSame) signals.push("the User-Agent was rewritten on the way");
+  const nonceOk = h["x-inspect-nonce"] === nonce;
+  rows.push({ s: nonceOk?"ok":"warn", label:"Test header arrived unchanged", res: nonceOk?"yes":"changed/removed" });
+  if (!nonceOk) signals.push("a test header was altered or dropped");
+  const proxyish = Object.keys(h).filter(k => PROXYISH.test(k));
+  const other = Object.keys(h).filter(k => !EXPECTED.has(k) && !PROXYISH.test(k) && !k.startsWith("sec-"));
+  rows.push({ s: proxyish.length?"bad":"ok", label:"Proxy headers added", note: proxyish.map(k=>"<code>"+esc(k)+": "+esc(h[k])+"</code>").join("<br>"), res: proxyish.length? proxyish.length+" found":"none" });
+  if (proxyish.length) signals.push("proxy headers were added (" + proxyish.join(", ") + ")");
+  if (other.length) rows.push({ s:"warn", label:"Other unexpected headers", note: other.map(k=>"<code>"+esc(k)+"</code>").join(", "), res: other.length });
+  rowsInto("t3tab", rows);
+  return { signals, usable:true };
+}
+
+// ---------- test 4: EICAR over HTTPS ----------
+// The page never contains the EICAR string itself (that would trip your own antivirus); it compares the SHA-256.
+const EICAR_SHA256 = "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f";
+const SITE = location.protocol === "https:" ? location.origin : "https://zedathome.no-ip.org";
+async function sha256hex(buf){ const d = await crypto.subtle.digest("SHA-256", buf); return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join(""); }
+async function testEicar(){
+  const rows = []; const nc = "?nc=" + Date.now() + Math.random().toString(36).slice(2);
+  // control: a harmless file from the same site, same connection path
+  let controlOk = false;
+  try { const r = await withTimeout(fetch(SITE + "/https-inspection-check.html" + nc, {cache:"no-store"}), 10000); controlOk = r.ok; } catch(e) {}
+  rows.push({ s: controlOk?"ok":"warn", label:"Control: harmless file from " + esc(new URL(SITE).host), res: controlOk?"loaded":"failed",
+              note: controlOk ? "" : "The site itself is unreachable, so this test is not meaningful." });
+  if (!controlOk) { rowsInto("t5tab", rows); return { conclusive:false, usable:false }; }
+  let outcome;
+  try {
+    const r = await withTimeout(fetch(SITE + "/eicar.txt" + nc, {cache:"no-store"}), 12000);
+    const buf = await r.arrayBuffer(); const hash = await sha256hex(buf);
+    if (!r.ok) outcome = { blocked:true, res:"HTTP " + r.status, note:"Replaced by an HTTP " + r.status + " response (" + buf.byteLength + " bytes) — typically a block page from a security gateway." };
+    else if (hash !== EICAR_SHA256) outcome = { blocked:true, res:"altered", note:"The server sends the 68-byte EICAR file; " + buf.byteLength + " bytes with a different content arrived, so something replaced it in transit." };
+    else outcome = { blocked:false, res:"unchanged", note:"Delivered intact (SHA-256 matches). Nothing scanned the decrypted content, or the scanner allows EICAR." };
+  } catch(e) {
+    outcome = { blocked:true, res:"blocked", note:"The download was cut off (" + esc(e.message) + ") while the control file loaded — typical of a gateway that drops the connection when it detects malware." };
+  }
+  rows.push({ s: outcome.blocked?"bad":"ok", label:"EICAR test file <code>/eicar.txt</code>", note: outcome.note, res: outcome.res });
+  rowsInto("t5tab", rows);
+  return { conclusive: outcome.blocked, usable:true, how: outcome.res };
+}
+
+// ---------- overall ----------
+async function runAll(){
+  $("again").disabled = true;
+  setVerdict("info", "&#8987;", "Running tests…", "This takes about 10 seconds.");
+  ["t1tab","t2tab","t3tab","t5tab"].forEach(t => $(t).innerHTML = '<tr class="info"><td class="st">&hellip;</td><td>testing</td><td></td></tr>');
+  const bi = browserInfo();
+  const [c, hs, hd, ev] = await Promise.all([testCanaries(), testHandshake(bi), testHeaders(bi), testEicar()]);
+  const signals = [...hs.signals, ...hd.signals];
+  const proof = [];
+  if (c.conclusive) proof.push(`${c.hits} of 4 sites with invalid certificates loaded (they were re-signed)`);
+  if (ev.conclusive) proof.push(`the EICAR test file was ${ev.how === "altered" ? "altered" : "blocked"} inside an HTTPS connection (its content was scanned)`);
+  if (proof.length) {
+    setVerdict("bad", ICON.bad, "HTTPS inspection detected",
+      "Something on this network is decrypting your HTTPS traffic: " + proof.join("; and ") + "." +
+      (signals.length ? " Also: " + signals.join("; ") + "." : ""));
+  } else if (signals.length) {
+    setVerdict("warn", ICON.warn, "HTTPS inspection likely",
+      "Invalid certificates were refused, but " + signals.join("; ") + ". That points to a proxy re-encrypting your traffic.");
+  } else if (!c.usable && !hs.usable && !hd.usable && !ev.usable) {
+    setVerdict("warn", ICON.warn, "Could not run the tests", "None of the test sites were reachable from this network.");
+  } else {
+    setVerdict("ok", ICON.ok, "No HTTPS inspection detected",
+      "Invalid certificates were refused, the EICAR test file arrived intact, and the TLS handshake and headers look like your own browser's. Inspection limited to some sites can't be ruled out.");
+  }
+  $("again").disabled = false;
+}
+function setVerdict(cls, icon, head, text){ $("verdict").className = "card verdict " + cls; $("vicon").innerHTML = icon; $("vhead").textContent = head; $("vtext").textContent = text; }
+
+// ---------- test 4 (manual) ----------
+async function compareFp(){
+  const dom = $("dom").value.trim().toLowerCase().replace(/^https?:\/\//,"").replace(/[\/:].*$/,"");
+  const fp = $("fp").value.toLowerCase().replace(/[^0-9a-f]/g,"");
+  const out = $("fpres");
+  if (fp.length !== 64) { out.innerHTML = '<span style="color:var(--warn)">A SHA-256 fingerprint has 64 hex characters (' + fp.length + ' entered).</span>'; return; }
+  $("fpgo").disabled = true; out.textContent = "Checking the Certificate Transparency logs…";
+  try {
+    let all = [], after = "";
+    for (let i = 0; i < 20; i++) {
+      const r = await fetch("https://api.certspotter.com/v1/issuances?domain=" + encodeURIComponent(dom) + "&expand=issuer" + (after ? "&after=" + after : ""));
+      if (r.status === 429) throw new Error("Cert Spotter rate limit reached; try again in a minute.");
+      if (!r.ok) throw new Error("Cert Spotter returned HTTP " + r.status);
+      const b = await r.json(); all.push(...b); if (b.length < 100) break; after = b[b.length-1].id;
+    }
+    const hit = all.find(c => c.cert_sha256 === fp);
+    out.innerHTML = hit
+      ? `<span style="color:var(--ok)">&#10004; Genuine: this is a publicly logged certificate for ${esc(dom)}, issued by ${esc(hit.issuer?.friendly_name || hit.issuer?.name)}.</span>`
+      : `<span style="color:var(--bad)">&#10008; Not in the public logs for ${esc(dom)} (${all.length} logged certificates checked). The certificate your browser received was most likely issued by an interception device.</span>`;
+  } catch(e) { out.innerHTML = '<span style="color:var(--warn)">' + esc(e.message) + '</span>'; }
+  finally { $("fpgo").disabled = false; }
+}
+
+$("again").addEventListener("click", runAll);
+$("fpgo").addEventListener("click", compareFp);
+$("fp").addEventListener("keydown", e => { if (e.key === "Enter") compareFp(); });
+runAll();
+</script>
+
+
+</body></html>
