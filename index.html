@@ -218,7 +218,7 @@ async function testHeaders(bi){
 // ---------- test 4: EICAR over HTTPS ----------
 // The page never contains the EICAR string itself (that would trip your own antivirus); it compares the SHA-256.
 const EICAR_SHA256 = "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f";
-const SITE = location.protocol === "https:" ? location.origin : "https://zedathome.no-ip.org";
+const SITE = location.protocol === "https:" ? location.origin : "https://rui-bernardino.github.io";
 async function sha256hex(buf){ const d = await crypto.subtle.digest("SHA-256", buf); return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join(""); }
 async function testEicar(){
   const rows = []; const nc = "?nc=" + Date.now() + Math.random().toString(36).slice(2);
